@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@import "animate.css"; 
+@import "./tutor-ui.css";
+@import "./views-ai-exams.css";
+@import "./views-tutor-course-content.css";
+@import "./views-tutor-workspace-courses-index.css";
+@import "./views-chat-show.css";
+@import "./views-tutor-dashboard.css";
+@import "./views-student-dashboard.css";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source "../../node_modules/flowbite/**/*.js"; /* Added to ensure Flowbite styles load */
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --color-bg-main: #f3f4f6;       
+    --color-tutora-blue: #2563eb;    
+    --color-tutora-accent: #2563eb;  
+    --color-sidebar-navy: #0f172a;  
+}
+
+@utility custom-scrollbar {
+    &::-webkit-scrollbar {
+        width: 4px;
+    }
+    &::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+    }
+}
+
+.tu-confirm-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.tu-confirm-modal.hidden {
+    display: none;
+}
+
+.tu-confirm-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.62);
+}
+
+.tu-confirm-card {
+    position: relative;
+    width: 100%;
+    max-width: 30rem;
+    border-radius: 1rem;
+    background: #ffffff;
+    box-shadow: 0 25px 60px -30px rgba(15, 23, 42, 0.75);
+    padding: 1.25rem;
+    transform: scale(0.96);
+    opacity: 0;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.tu-confirm-modal.is-open .tu-confirm-card {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.tu-confirm-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+}
+
+.tu-confirm-title {
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.tu-confirm-message {
+    margin-top: 0.45rem;
+    font-size: 0.88rem;
+    color: #475569;
+}
+
+.tu-confirm-actions {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+}
+
+.tu-confirm-btn {
+    border-radius: 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1px solid #cbd5e1;
+    padding: 0.55rem 0.9rem;
+}
+
+.tu-confirm-btn-cancel {
+    background: #ffffff;
+    color: #334155;
+}
+
+.tu-confirm-btn-submit {
+    border: 1px solid;
+}
+
+.tu-toast-root {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 9998;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.tu-toast-item {
+    border: 1px solid;
+    border-radius: 0.75rem;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: all 0.2s ease;
+}
+
+.tu-toast-item.is-open {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes tutora-fade-in-kf {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes tutora-slide-up-kf {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes tutora-scale-in-kf {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.tutora-fade-in {
+    animation: tutora-fade-in-kf 0.24s ease-out both;
+}
+
+.tutora-slide-up {
+    animation: tutora-slide-up-kf 0.28s ease-out both;
+}
+
+.tutora-scale-in {
+    animation: tutora-scale-in-kf 0.2s ease-out both;
+}
+
+.tutora-sidebar-transition {
+    transition: all 0.3s ease-out;
+}
+
+table thead th {
+    text-align: center !important;
+}
+
+table tbody td {
+    text-align: center !important;
+}
+
+.tu-actions .tu-pill-success,
+.tu-actions .tu-pill-danger,
+.tu-actions .tu-pill-warning,
+.tu-actions .tu-pill-neutral,
+.tu-actions .tu-pill-cancel-session,
+.tu-requests-actions-cell .tu-pill-cancel-session,
+.tu-applications-actions-cell .tu-pill-neutral {
+    color: #ffffff !important;
+    border-color: transparent !important;
+}
+
+.tu-actions .tu-pill-warning {
+    background: #d97706 !important;
+}
+
+.tu-actions .tu-pill-neutral,
+.tu-applications-actions-cell .tu-pill-neutral {
+    background: #475569 !important;
+}
+
+.tu-actions .tu-pill-cancel-session,
+.tu-requests-actions-cell .tu-pill-cancel-session {
+    background: #e11d48 !important;
+}
+
+.tu-pill.tu-pill-cancel-session {
+    background: #e11d48 !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+}
+
+.tu-pill.tu-pill-neutral {
+    background: #475569 !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+}
+
+.tu-actions .tu-pill-success:hover,
+.tu-actions .tu-pill-danger:hover,
+.tu-actions .tu-pill-warning:hover,
+.tu-actions .tu-pill-neutral:hover,
+.tu-actions .tu-pill-cancel-session:hover,
+.tu-requests-actions-cell .tu-pill-cancel-session:hover,
+.tu-applications-actions-cell .tu-pill-neutral:hover {
+    filter: brightness(0.94);
+}
+
+.tu-pill.tu-pill-cancel-session:hover,
+.tu-pill.tu-pill-neutral:hover {
+    filter: brightness(0.94);
+}
+
+@keyframes tutora-badge-sparkle-pulse {
+    0%,
+    100% {
+        opacity: 0.45;
+        transform: scale(0.88);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+}
+
+.badge-sparkle {
+    animation: tutora-badge-sparkle-pulse 2.4s ease-in-out infinite;
+}
